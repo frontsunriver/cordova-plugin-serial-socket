@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-serial-socket"
+        version="1.0.0">
+
+    <name>SerialSocket</name>
+    <description>CloudPOS serial and socket POS transaction plugin for Ionic/Cordova</description>
+    <license>Apache-2.0</license>
+    <keywords>cordova,serial,socket,pos,payment</keywords>
+
+    <js-module src="www/SerialSocket.js" name="SerialSocketPlugin">
+        <clobbers target="cordova.plugins.SerialSocketPlugin" />
+    </js-module>
+
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="SerialSocket">
+                <param name="android-package" value="com.cloudpos.serialsocket.plugin.SerialSocketPlugin"/>
+            </feature>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <!-- Socket mode: TCP to POS -->
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+            <!-- Serial mode: CloudPOS device serial port (same as Serial&SocketDemo) -->
+            <uses-permission android:name="android.permission.CLOUDPOS_SERIAL" />
+        </config-file>
+
+        <source-file src="src/android/SerialSocketPlugin.java"
+                     target-dir="src/com/cloudpos/serialsocket/plugin" />
+        <source-file src="src/android/SerialSocketManager.java"
+                     target-dir="src/com/cloudpos/serialsocket/plugin" />
+        <source-file src="src/android/SerialPortReader.java"
+                     target-dir="src/com/cloudpos/serialsocket/plugin" />
+        <source-file src="src/android/SocketTransport.java"
+                     target-dir="src/com/cloudpos/serialsocket/plugin" />
+        <source-file src="src/android/ByteUtil.java"
+                     target-dir="src/com/cloudpos/serialsocket/plugin" />
+
+        <source-file src="src/android/serialutil/GlobalRequest.java"
+                     target-dir="src/serialutil" />
+        <source-file src="src/android/serialutil/GlobalResponse.java"
+                     target-dir="src/serialutil" />
+        <source-file src="src/android/serialutil/NormalSerialPortData.java"
+                     target-dir="src/serialutil" />
+        <source-file src="src/android/serialutil/NormalSerialProtocol.java"
+                     target-dir="src/serialutil" />
+        <source-file src="src/android/serialutil/NormalSerialProtocolImpl.java"
+                     target-dir="src/serialutil" />
+        <source-file src="src/android/serialutil/SerialProtocol.java"
+                     target-dir="src/serialutil" />
+
+        <lib-file src="libs/cloudpossdkV1.6.3.1_Standard.aar" />
+
+        <framework src="src/android/serial-socket-plugin.gradle" custom="true" type="gradleReference" />
+    </platform>
+</plugin>

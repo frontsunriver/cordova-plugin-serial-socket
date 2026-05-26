@@ -1,0 +1,34 @@
+{
+  "name": "cordova-plugin-serial-socket",
+  "version": "1.0.0",
+  "description": "Ionic Cordova plugin for CloudPOS serial/socket POS transactions (GlobalRequest/GlobalResponse protocol)",
+  "cordova": {
+    "id": "cordova-plugin-serial-socket",
+    "platforms": [
+      "android"
+    ]
+  },
+  "keywords": [
+    "cordova",
+    "ionic",
+    "serial",
+    "socket",
+    "pos",
+    "payment",
+    "cloudpos",
+    "ecosystem:cordova",
+    "cordova-android"
+  ],
+  "engines": {
+    "cordova": ">=9.0.0",
+    "cordova-android": ">=9.0.0"
+  },
+  "author": "",
+  "license": "Apache-2.0",
+  "types": "./src/typescript/index.d.ts",
+  "main": "./src/typescript/index.js",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
